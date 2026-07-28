@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiji Campus Bus & Weather Dashboard</title>
+
+    <style>
+        /* ==========================
+           General Page Styling
+        ========================== */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0077b6, #90e0ef);
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #005f73;
+        }
+
+        h2 {
+            color: #0a9396;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        /* Input styling */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        /* Button styling */
+        button {
+            background: #0077b6;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #023e8a;
+        }
+
+        /* Result area */
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Weather box */
+        .weather-box {
+            margin-top: 10px;
+            padding: 15px;
+            background: #caf0f8;
+            border-left: 6px solid #0077b6;
+            border-radius: 6px;
+        }
+
+        footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚌 Fiji Campus Bus & Weather Dashboard</h1>
+
+    <!-- Bus Fare Calculator -->
+    <div class="section">
+
+        <h2>Campus Bus Fare Calculator</h2>
+
+        <label for="budget">
+            Enter your bus fare budget (FJD):
+        </label>
+
+        <input
+            type="number"
+            id="budget"
+            placeholder="Example: 15.00"
+            step="0.01">
+
+        <button onclick="calculateRides()">
+            Calculate Rides
+        </button>
+
+        <!-- Result will appear here -->
+        <div id="result"></div>
+
+    </div>
+
+    <!-- Weather Section -->
+    <div class="section">
+
+        <h2>Today's Weather Forecast - Nadi</h2>
+
+        <div class="weather-box">
+
+            <p><strong>Location:</strong> Nadi, Fiji</p>
+            <p><strong>Forecast:</strong> Mostly sunny with a few afternoon clouds.</p>
+            <p><strong>Temperature:</strong> 30°C</p>
+            <p><strong>Humidity:</strong> 74%</p>
+            <p><strong>Wind:</strong> East 16 km/h</p>
+
+            <small>
+                Sample weather information for demonstration purposes.
+            </small>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Fiji Campus Dashboard Demo | HTML • CSS • JavaScript
+    </footer>
+
+</div>
+
+<script>
+/*====================================================
+  Bus Fare Calculator
+
+  Each bus ride in Nadi costs FJD $1.50.
+
+  This function:
+  1. Reads the user's budget.
+  2. Checks for invalid input.
+  3. Displays an error for empty or negative values.
+  4. Displays a message if the budget is $0.
+  5. Calculates the number of bus rides.
+  6. Displays the remaining balance.
+====================================================*/
+
+function calculateRides() {
+
+    // Get the input value
+    const budgetInput = document.getElementById("budget").value;
+
+    // Get the result box
+    const result = document.getElementById("result");
+
+    // Check if the input is empty or negative
+    if (budgetInput.trim() === "" || parseFloat(budgetInput) < 0) {
+        result.style.color = "red";
+        result.textContent = "Please enter a valid positive dollar amount.";
+        return;
+    }
+
+    // Convert input into a number
+    const budget = parseFloat(budgetInput);
+
+    // Check if budget is exactly 0
+    if (budget === 0) {
+        result.style.color = "red";
+        result.textContent = "Apologies. You cannot afford a ride in Nadi.";
+        return;
+    }
+
+    // Cost per ride
+    const farePerRide = 1.50;
+
+    // Calculate whole rides
+    const rides = Math.floor(budget / farePerRide);
+
+    // Calculate remaining balance
+    const remaining = budget - (rides * farePerRide);
+
+    // Display the result
+    result.style.color = "green";
+    result.innerHTML =
+        `With <strong>FJD $${budget.toFixed(2)}</strong>, you can afford
+        <strong>${rides}</strong> bus ride(s) in <strong>Nadi</strong>.<br><br>
+        <strong>Remaining balance:</strong> FJD $${remaining.toFixed(2)}.`;
+
+}
+</script>
+
+</body>
+</html>
